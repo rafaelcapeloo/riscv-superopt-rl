@@ -1,0 +1,30 @@
+{
+  "tag": "uncond_s2",
+  "random_init": false,
+  "seed": 2,
+  "timesteps": 800000,
+  "best_bytes": 10,
+  "history": [
+    [
+      480,
+      12
+    ],
+    [
+      1184,
+      10
+    ]
+  ],
+  "best_prog": [
+    "c.srai a1,31",
+    "c.xor a1,a0",
+    "c.srai a1,31",
+    "c.xor a1,a0",
+    "c.and a0,a1"
+  ],
+  "best_hex": "fd85a98dfd85a98d6d8d",
+  "probe_correct": true,
+  "exhaustive_correct": true,
+  "exhaustive_bad": 0,
+  "counterexamples": [],
+  "depends_on_init": true
+}

@@ -1,0 +1,31 @@
+{
+  "tag": "prec_s1",
+  "random_init": false,
+  "seed": 1,
+  "timesteps": 800000,
+  "best_bytes": 8,
+  "history": [
+    [
+      1216,
+      10
+    ],
+    [
+      16600,
+      8
+    ]
+  ],
+  "best_prog": [
+    "c.sub a1,a0",
+    "c.srai a1,31",
+    "c.and a1,a0",
+    "c.and a0,a1"
+  ],
+  "best_hex": "898dfd85e98d6d8d",
+  "probe_correct": false,
+  "exhaustive_correct": false,
+  "exhaustive_bad": 1,
+  "counterexamples": [
+    -2147483648
+  ],
+  "depends_on_init": true
+}

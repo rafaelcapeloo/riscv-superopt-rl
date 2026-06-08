@@ -1,0 +1,79 @@
+[
+  {
+    "toolchain": "clang",
+    "opt": "-O0",
+    "total_bytes": 54,
+    "compute_bytes": 52,
+    "asm": "c.addi sp, -0x10 ; c.swsp ra, 0xc(sp) ; c.swsp s0, 8(sp) ; c.addi4spn s0, sp, 0x10 ; sw a0, -0xc(s0) ; lw a1, -0xc(s0) ; c.li a0, 0 ; bge a0, a1, 0 ; c.j 0 ; lw a0, -0xc(s0) ; sw a0, -0x10(s0) ; c.j 0 ; c.li a0, 0 ; sw a0, -0x10(s0) ; c.j 0 ; lw a0, -0x10(s0) ; c.lwsp ra, 0xc(sp) ; c.lwsp s0, 8(sp) ; c.addi sp, 0x10 ; c.jr ra"
+  },
+  {
+    "toolchain": "clang",
+    "opt": "-O1",
+    "total_bytes": 12,
+    "compute_bytes": 10,
+    "asm": "sgtz a1, a0 ; neg a1, a1 ; c.and a0, a1 ; c.jr ra"
+  },
+  {
+    "toolchain": "clang",
+    "opt": "-O2",
+    "total_bytes": 12,
+    "compute_bytes": 10,
+    "asm": "sgtz a1, a0 ; neg a1, a1 ; c.and a0, a1 ; c.jr ra"
+  },
+  {
+    "toolchain": "clang",
+    "opt": "-O3",
+    "total_bytes": 12,
+    "compute_bytes": 10,
+    "asm": "sgtz a1, a0 ; neg a1, a1 ; c.and a0, a1 ; c.jr ra"
+  },
+  {
+    "toolchain": "clang",
+    "opt": "-Os",
+    "total_bytes": 12,
+    "compute_bytes": 10,
+    "asm": "sgtz a1, a0 ; neg a1, a1 ; c.and a0, a1 ; c.jr ra"
+  },
+  {
+    "toolchain": "clang",
+    "opt": "-Oz",
+    "total_bytes": 12,
+    "compute_bytes": 10,
+    "asm": "sgtz a1, a0 ; neg a1, a1 ; c.and a0, a1 ; c.jr ra"
+  },
+  {
+    "toolchain": "gcc",
+    "opt": "-O0",
+    "total_bytes": 32,
+    "compute_bytes": 30,
+    "asm": "c.addi sp, -0x20 ; c.swsp ra, 0x1c(sp) ; c.swsp s0, 0x18(sp) ; c.addi4spn s0, sp, 0x20 ; sw a0, -0x14(s0) ; lw a5, -0x14(s0) ; bgez a5, 6 ; c.li a5, 0 ; c.mv a0, a5 ; c.lwsp ra, 0x1c(sp) ; c.lwsp s0, 0x18(sp) ; c.addi16sp sp, 0x20 ; c.jr ra"
+  },
+  {
+    "toolchain": "gcc",
+    "opt": "-O1",
+    "total_bytes": 10,
+    "compute_bytes": 8,
+    "asm": "not a5, a0 ; c.srai a5, 0x1f ; c.and a0, a5 ; c.jr ra"
+  },
+  {
+    "toolchain": "gcc",
+    "opt": "-O2",
+    "total_bytes": 10,
+    "compute_bytes": 8,
+    "asm": "not a5, a0 ; c.srai a5, 0x1f ; c.and a0, a5 ; c.jr ra"
+  },
+  {
+    "toolchain": "gcc",
+    "opt": "-O3",
+    "total_bytes": 10,
+    "compute_bytes": 8,
+    "asm": "not a5, a0 ; c.srai a5, 0x1f ; c.and a0, a5 ; c.jr ra"
+  },
+  {
+    "toolchain": "gcc",
+    "opt": "-Os",
+    "total_bytes": 10,
+    "compute_bytes": 8,
+    "asm": "not a5, a0 ; c.srai a5, 0x1f ; c.and a0, a5 ; c.jr ra"
+  }
+]

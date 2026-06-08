@@ -1,0 +1,9 @@
+# Ambiente / artefatos
+miniforge3/
+__pycache__/
+*.pyc
+logs/*.log
+runs/
+models/
+*.zip
+.venv/

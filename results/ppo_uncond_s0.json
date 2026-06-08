@@ -1,0 +1,26 @@
+{
+  "tag": "uncond_s0",
+  "random_init": false,
+  "seed": 0,
+  "timesteps": 800000,
+  "best_bytes": 10,
+  "history": [
+    [
+      4856,
+      10
+    ]
+  ],
+  "best_prog": [
+    "c.sub a0,a1",
+    "c.mv a1,a0",
+    "c.srai a1,31",
+    "c.xor a1,a0",
+    "c.and a0,a1"
+  ],
+  "best_hex": "0d8daa85fd85a98d6d8d",
+  "probe_correct": true,
+  "exhaustive_correct": true,
+  "exhaustive_bad": 0,
+  "counterexamples": [],
+  "depends_on_init": true
+}

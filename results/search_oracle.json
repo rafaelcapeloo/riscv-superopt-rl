@@ -1,0 +1,62 @@
+{
+  "min_probe_bytes": 8,
+  "min_universal_bytes": 8,
+  "min_probe_examples": [
+    [
+      "c.mv a1,a0",
+      "c.srai a0,31",
+      "c.and a0,a1",
+      "c.xor a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a0,31",
+      "c.xor a0,a1",
+      "c.and a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a0,31",
+      "c.or a1,a0",
+      "c.xor a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a1,31",
+      "c.or a0,a1",
+      "c.sub a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a1,31",
+      "c.or a0,a1",
+      "c.xor a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a1,31",
+      "c.and a1,a0",
+      "c.sub a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a1,31",
+      "c.and a1,a0",
+      "c.xor a0,a1"
+    ],
+    [
+      "c.mv a1,a0",
+      "c.srai a1,31",
+      "c.xor a1,a0",
+      "c.and a0,a1"
+    ]
+  ],
+  "min_universal_example": [
+    "c.mv a1,a0",
+    "c.srai a0,31",
+    "c.and a0,a1",
+    "c.xor a0,a1"
+  ],
+  "min_universal_hex": "aa857d856d8d2d8d",
+  "cheats_min": []
+}
