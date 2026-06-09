@@ -108,31 +108,40 @@ def fig_learning():
 
 # ------------------------------------------------------- Fig 4: MDP / arquitetura
 def fig_architecture():
-    fig, ax = plt.subplots(figsize=(7.4, 3.6)); ax.axis("off")
-    ax.set_xlim(0, 10); ax.set_ylim(0, 5)
+    fig, ax = plt.subplots(figsize=(8.6, 4.3)); ax.axis("off")
+    ax.set_xlim(0, 12); ax.set_ylim(0.6, 5.6)
 
-    def box(x, y, w, h, text, fc):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08",
-                     fc=fc, ec="black", lw=1.0))
-        ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=9)
+    def box(cx, cy, w, h, text, fc):
+        ax.add_patch(FancyBboxPatch((cx - w/2, cy - h/2), w, h,
+                     boxstyle="round,pad=0.10", fc=fc, ec="black", lw=1.1))
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=9.5)
 
-    def arrow(x1, y1, x2, y2, text="", off=0.18):
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2),
-                     arrowstyle="-|>", mutation_scale=12, lw=1.0, color="black"))
-        if text:
-            ax.text((x1+x2)/2, (y1+y2)/2 + off, text, ha="center", fontsize=7.5)
+    def arr(p1, p2, style="-|>", ls="-"):
+        ax.add_patch(FancyArrowPatch(p1, p2, arrowstyle=style, linestyle=ls,
+                     mutation_scale=14, lw=1.1, color="black", shrinkA=1, shrinkB=1))
 
-    box(0.3, 2.0, 2.1, 1.2, "PPO agent\n(policy network)", "#cfe2f3")
-    box(3.2, 2.0, 2.3, 1.2, "Gymnasium\nenvironment (MDP)", "#d9ead3")
-    box(6.4, 2.9, 3.2, 1.0, "Unicorn Engine\nRV32IMC emulation", "#fce5cd")
-    box(6.4, 0.9, 3.2, 1.0, "Exhaustive verifier\n(all 2^32 inputs)", "#f4cccc")
+    def lab(x, y, t, va="bottom", ha="center"):
+        ax.text(x, y, t, ha=ha, va=va, fontsize=8.3)
 
-    arrow(2.4, 2.9, 3.2, 2.9, "action = next\ninstruction", 0.28)
-    arrow(3.2, 2.3, 2.4, 2.3, "obs (reg state)\n+ reward", -0.45)
-    arrow(5.5, 2.8, 6.4, 3.2, "run bytes", 0.18)
-    arrow(6.4, 3.2, 5.5, 2.6, "registers", -0.30)
-    ax.text(5.0, 0.2, "training reward uses probe set; final solution proved over all 2^32",
-            ha="center", fontsize=7.5, style="italic", color=C_GREY)
+    # caixas (rótulos centrados; vãos largos para as setas)
+    box(2.2, 4.4, 3.0, 1.2, "PPO agent\n(policy network)", "#cfe2f3")
+    box(7.6, 4.4, 3.4, 1.2, "Gymnasium\nenvironment (MDP)", "#d9ead3")
+    box(7.6, 1.8, 3.6, 1.1, "Unicorn Engine\n(RV32IMC emulation)", "#fce5cd")
+    box(2.4, 1.8, 3.6, 1.1, "Exhaustive verifier\n" + r"(all $2^{32}$ inputs)", "#f4cccc")
+
+    # agente <-> ambiente (vão x[3.7, 5.9]; rótulos acima/abaixo, fora das caixas)
+    arr((3.7, 4.72), (5.9, 4.72))
+    lab(4.8, 5.14, "action:\nnext instruction")
+    arr((5.9, 4.08), (3.7, 4.08))
+    lab(4.8, 3.66, "observation\n+ reward", va="top")
+
+    # ambiente <-> emulador (vertical; rótulo à direita, em área vazia)
+    arr((7.6, 3.8), (7.6, 2.35), style="<|-|>")
+    lab(7.95, 3.05, "execute candidate;\nread registers", ha="left", va="center")
+
+    # ambiente --> verificador (tracejado: só as soluções finais)
+    arr((6.0, 3.9), (4.0, 2.36), ls="--")
+    lab(2.4, 2.62, "final solutions", va="bottom")
     save(fig, "fig_architecture.pdf")
 
 
