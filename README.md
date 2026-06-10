@@ -13,8 +13,15 @@ over all 2³² inputs**.
 | Setting | Min. proven-correct ReLU |
 |---|---|
 | No assumption (context-independent) | **8 bytes** (matches GCC `-Os`, beats Clang's 10) |
-| Scratch register `a1 = -1` (complement form) | **6 bytes**, correct over all 2³² |
+| Scratch register `a1 < 0` — *any* negative value (complement form) | **6 bytes**, correct over all 2³² |
 | Input domain excludes `INT_MIN` (int8/int16) | **6 bytes** |
+
+The register precondition is exact (`baselines/precondition_sweep.py`): the xor-form
+kernel's mask depends on the initial `a1` only through its sign bit, so all 2³¹ negative
+initializations behave identically (exhaustively re-proven at `-1`, `-2`, `-123456789`,
+`INT_MIN`); a 29-value sweep finds a proven 6-byte program for **every negative** `a1` and
+**none** (not even probe-correct) for zero or positive `a1`. The sub-form variant works
+only at exactly `a1 = -1` (since `-1 - x = ~x`).
 
 A naive 6-byte sequence (`c.sub a1,a0; c.srai a1,31; c.and a0,a1`, with `a1=0`) is correct
 for 4,294,967,295 inputs but **wrong at `INT_MIN`** — a reward-hacking artifact caught only
@@ -42,6 +49,7 @@ PY=~/miniforge3/envs/tcc/bin/python
 $PY scripts/check_encodings.py            # validate instruction encodings
 $PY src/search.py                         # exhaustive optimum (ground truth)
 $PY baselines/precondition_study.py       # 6-byte-under-precondition proofs
+$PY baselines/precondition_sweep.py       # exact characterization: a1 < 0 (sweep + proofs)
 $PY baselines/measure_baselines.py        # GCC/Clang baselines
 bash scripts/train_sweep.sh               # PPO sweep (unconditional + precondition)
 $PY src/figures.py                        # regenerate figures

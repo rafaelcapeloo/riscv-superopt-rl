@@ -44,7 +44,6 @@ def fig_bytes():
     ax.set_ylabel("code size of ReLU (bytes, body w/o return)")
     ax.set_ylim(0, 58)
     ax.tick_params(axis="x", labelsize=9)
-    ax.set_title("ReLU microkernel code size (RV32IMC)")
     save(fig, "fig_bytes_comparison.pdf")
 
 
@@ -53,7 +52,7 @@ def fig_frontier():
     fig, ax = plt.subplots(figsize=(7.0, 3.4))
     scen = ["No assumption\n(general function)",
             "Domain excludes INT_MIN\n(int8/int16 activations)",
-            "Scratch register = -1\n(complement form)"]
+            "Scratch register < 0\n(complement form)"]
     sizes = [8, 6, 6]
     cols = [C_OPT, C_GOOD, C_GOOD]
     bars = ax.barh(scen, sizes, color=cols, edgecolor="black", linewidth=0.6)
@@ -62,7 +61,6 @@ def fig_frontier():
     ax.set_xlim(0, 9)
     ax.invert_yaxis()
     ax.set_xlabel("minimum proven-correct code size (bytes)")
-    ax.set_title("Precondition-dependent code-size frontier for ReLU")
     save(fig, "fig_frontier.pdf")
 
 
@@ -101,7 +99,6 @@ def fig_learning():
         ax.fill_between(grid, m - s, m + s, color=color, alpha=0.2)
     ax.set_xlabel("training timesteps")
     ax.set_ylabel("mean episode reward")
-    ax.set_title("PPO learning curves (mean ± std over seeds)")
     ax.legend(fontsize=8, loc="lower right")
     save(fig, "fig_learning_curve.pdf")
 
@@ -145,9 +142,44 @@ def fig_architecture():
     save(fig, "fig_architecture.pdf")
 
 
+# ------------------------------------------------- Fig 5: fluxo da metodologia
+def fig_method_flow():
+    fig, ax = plt.subplots(figsize=(8.0, 6.4)); ax.axis("off")
+    ax.set_xlim(0, 10); ax.set_ylim(1.1, 12.9)
+
+    def box(cx, cy, w, h, text, fc):
+        ax.add_patch(FancyBboxPatch((cx - w/2, cy - h/2), w, h,
+                     boxstyle="round,pad=0.10", fc=fc, ec="black", lw=1.1))
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=9.3)
+
+    def arr(p1, p2):
+        ax.add_patch(FancyArrowPatch(p1, p2, arrowstyle="-|>",
+                     mutation_scale=14, lw=1.1, color="black",
+                     shrinkA=1, shrinkB=1))
+
+    H = 1.3
+    box(5.0, 12.0, 6.6, H, "Problem formulation\nReLU on RV32IMC, minimize code size (bytes)", "#cfe2f3")
+    box(5.0, 10.1, 7.4, H, "Instruction inventory: 57 compressed instructions\n(encodings validated with Capstone and Unicorn)", "#d9ead3")
+    box(2.7, 8.0, 3.9, H, "Exhaustive BFS oracle\n(full 57-instruction set)", "#fff2cc")
+    box(7.3, 8.0, 3.9, H, "PPO agent, Gymnasium\nenvironment (16 instructions)", "#fce5cd")
+    box(5.0, 6.0, 5.4, 1.0, "Probe-correct candidate kernels", "#eeeeee")
+    box(5.0, 4.1, 6.4, H, "Exhaustive verification\n" + r"(all $2^{32}$ inputs, per precondition)", "#f4cccc")
+    box(5.0, 2.0, 7.4, H, "Comparison: compiler baselines (GCC, Clang)\nand precondition-dependent size frontier", "#d9d2e9")
+
+    arr((5.0, 11.35), (5.0, 10.75))
+    arr((4.2, 9.45), (2.7, 8.65))
+    arr((5.8, 9.45), (7.3, 8.65))
+    arr((2.7, 7.35), (4.2, 6.50))
+    arr((7.3, 7.35), (5.8, 6.50))
+    arr((5.0, 5.50), (5.0, 4.75))
+    arr((5.0, 3.45), (5.0, 2.65))
+    save(fig, "fig_method_flow.pdf")
+
+
 if __name__ == "__main__":
     fig_bytes()
     fig_frontier()
     fig_architecture()
     fig_learning()
+    fig_method_flow()
     print("Figuras concluidas.")
