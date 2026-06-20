@@ -50,9 +50,9 @@ def fig_bytes():
 # -------------------------------------------------- Fig 2: precondition frontier
 def fig_frontier():
     fig, ax = plt.subplots(figsize=(7.0, 3.4))
-    scen = ["No assumption\n(general function)",
-            "Domain excludes INT_MIN\n(int8/int16 activations)",
-            "Scratch register < 0\n(complement form)"]
+    scen = ["No extra contract\n(all int32 inputs)",
+            "a1 < 0\n(all int32 inputs)",
+            "a1 = 0 and x != INT_MIN\n(restricted domain)"]
     sizes = [8, 6, 6]
     cols = [C_OPT, C_GOOD, C_GOOD]
     bars = ax.barh(scen, sizes, color=cols, edgecolor="black", linewidth=0.6)
